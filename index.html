@@ -423,6 +423,40 @@ footer{
 /* reveal on scroll */
 .reveal{ opacity:0; transform:translateY(22px); }
 .reveal.in{ opacity:1; transform:none; transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+/* ===== Sati Garden promo ===== */
+.promo{
+  position:relative; display:grid; grid-template-columns:1fr 1fr; align-items:stretch;
+  max-width:1020px; min-height:340px; margin:0 auto 34px; overflow:hidden;
+  border-radius:26px; border:1px solid rgba(214,178,110,.22);
+  background:linear-gradient(135deg,#123036 0%,#0d2227 55%,#0a1a1e 100%);
+  text-decoration:none; text-align:left; color:inherit;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+  transition:transform .25s, box-shadow .25s, border-color .25s;
+}
+.promo:hover{ transform:translateY(-3px); border-color:rgba(239,215,160,.4); box-shadow:0 30px 70px rgba(0,0,0,.55); }
+.promo-text{ position:relative; z-index:2; padding:48px 20px 48px 54px; display:flex; flex-direction:column; justify-content:center; }
+.promo-kicker{ font-size:13px; letter-spacing:.32em; color:var(--gold); margin-bottom:10px; }
+.promo-title{ font-family:'Chonburi',serif; font-weight:400; font-size:clamp(44px,6vw,64px); line-height:1.15; color:#f3e3bd; margin-bottom:16px; }
+.promo-desc{ color:#cfc8b6; font-size:clamp(16px,1.9vw,20px); font-weight:300; line-height:1.75; margin-bottom:30px; }
+.promo-btn{
+  align-self:flex-start; display:inline-flex; align-items:center; gap:12px;
+  padding:15px 30px; border-radius:999px; background:#f2d59c; color:#1d1608;
+  font-size:17px; font-weight:600; transition:background .2s, gap .2s;
+}
+.promo:hover .promo-btn{ background:#f8e2b5; gap:16px; }
+.promo-btn svg{ width:19px; height:19px; }
+.promo-art{ position:relative; }
+.promo-art img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+.promo-art::before{
+  content:""; position:absolute; inset:0 auto 0 0; width:40%; z-index:1;
+  background:linear-gradient(90deg,#0d2227 0%,rgba(13,34,39,.6) 45%,rgba(13,34,39,0) 100%);
+}
+@media (max-width:760px){
+  .promo{ grid-template-columns:1fr; min-height:0; }
+  .promo-art{ order:-1; height:230px; }
+  .promo-art::before{ inset:auto 0 0 0; width:auto; height:55%; background:linear-gradient(0deg,#0f282d 0%,rgba(15,40,45,0) 100%); }
+  .promo-text{ padding:8px 28px 34px; }
+}
 @media (prefers-reduced-motion:reduce){
   .reveal{ opacity:1; transform:none; }
   .scroll-hint::after{ animation:none; }
@@ -686,6 +720,17 @@ input[type="text"],input[type="search"],textarea,[contenteditable="true"]{cursor
 </main>
 
 <footer>
+  <a class="promo" href="https://sati-garden.pages.dev/" target="_blank" rel="noopener" aria-label="เข้าสวนสติ (Sati Garden)">
+    <div class="promo-text">
+      <div class="promo-kicker">SATI GARDEN</div>
+      <div class="promo-title">สวนสติ</div>
+      <p class="promo-desc">หายใจช้าๆ ให้สวนในใจค่อยๆ โต<br>นั่งหนึ่งครั้ง ต้นไม้โตขึ้นหนึ่งนิด</p>
+      <span class="promo-btn">เข้าสวน
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+      </span>
+    </div>
+    <div class="promo-art"><img src="sati-garden-banner.jpg" alt="ภาพผู้นั่งสมาธิใต้ต้นไม้ริมสระบัว" loading="lazy" decoding="async"></div>
+  </a>
   <div class="actions">
     <button class="ghost" id="shareBtn" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
